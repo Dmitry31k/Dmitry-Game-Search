@@ -1,26 +1,8 @@
-import ApiClient from "@/services/ApiClient";
+import useGame from "@/hooks/useGame";
 import { Text } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
-
-interface Game {
-  id: number;
-  name: string;
-}
-
-interface GameFetchRes {
-  count: number;
-  results: Game[];
-}
 
 function GameGrid() {
-  const [games, setGames] = useState<Game[]>([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    ApiClient.get<GameFetchRes>("/games")
-      .then((res) => setGames(res.data.results))
-      .catch((err) => setError(err.message));
-  });
+  const { games, error } = useGame();
 
   return (
     <>
