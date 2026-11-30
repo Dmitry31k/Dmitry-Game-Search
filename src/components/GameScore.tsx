@@ -6,7 +6,6 @@ interface Props {
 
 function GameScore({ score }: Props) {
   const color = score > 75 ? "green" : score > 50 ? "yellow" : "red";
-  console.log(color);
 
   return (
     <Badge
