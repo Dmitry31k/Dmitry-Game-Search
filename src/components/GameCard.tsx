@@ -1,6 +1,7 @@
 import type { Game } from "@/hooks/useGame";
-import { Card, Image } from "@chakra-ui/react";
+import { Card, HStack, Image } from "@chakra-ui/react";
 import PlatformList from "./PlatformList";
+import GameScore from "./GameScore";
 
 interface Props {
   game: Game;
@@ -11,15 +12,16 @@ function GameCard({ game }: Props) {
     <Card.Root borderRadius={10} overflow="hidden">
       <Image src={game.background_image} />
       <Card.Body>
-        <Card.Title fontSize="2xl">{game.name}</Card.Title>
-        <Card.Footer>
-          <PlatformList
-            platform={game.parent_platforms.map(
-              (platform) => platform.platform,
-            )}
-          />
-        </Card.Footer>
+        <HStack justifyContent="space-between">
+          <Card.Title fontSize="2xl">{game.name}</Card.Title>
+          <GameScore score={game.metacritic} />
+        </HStack>
       </Card.Body>
+      <Card.Footer>
+        <PlatformList
+          platforms={game.parent_platforms.map((platform) => platform.platform)}
+        />
+      </Card.Footer>
     </Card.Root>
   );
 }

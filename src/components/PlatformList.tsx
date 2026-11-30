@@ -14,10 +14,10 @@ import { PiLinuxLogoFill } from "react-icons/pi";
 import type { IconType } from "react-icons";
 
 interface Props {
-  platform: Platform[];
+  platforms: Platform[];
 }
 
-function PlatformList({ platform }: Props) {
+function PlatformList({ platforms }: Props) {
   const iconMap: { [key: string]: IconType } = {
     pc: FaWindows,
     playstation: FaPlaystation,
@@ -32,8 +32,8 @@ function PlatformList({ platform }: Props) {
 
   return (
     <HStack marginTop={2}>
-      {platform.map((platform) => (
-        <Icon as={iconMap[platform.slug]} color="gray.400" />
+      {platforms.map((platform) => (
+        <Icon as={iconMap[platform.slug]} color="gray.400" key={platform.id} />
       ))}
     </HStack>
   );
