@@ -2,6 +2,7 @@ import "./App.css";
 import { Grid, GridItem } from "@chakra-ui/react";
 import SearchBar from "./components/SearchBar";
 import GameGrid from "./components/GameGrid";
+import GenreList from "./components/GenreList";
 
 function App() {
   return (
@@ -16,7 +17,7 @@ function App() {
           <SearchBar></SearchBar>
         </GridItem>
         <GridItem display={{ base: "none", lg: "block" }} area="aside">
-          Aside
+          <GenreList />
         </GridItem>
         <GridItem area="main">
           <GameGrid />
