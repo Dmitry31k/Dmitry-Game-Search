@@ -1,14 +1,25 @@
 import useGenre from "@/hooks/useGenre";
+import { getCroppedImageUrl } from "@/services/CropImageUrl";
+import { HStack, Image, List, Text } from "@chakra-ui/react";
 
 function GenreList() {
   const { data, error, isLoading } = useGenre();
 
   return (
-    <ul>
+    <List.Root>
       {data.map((genre) => (
-        <li key={genre.id}>{genre.name}</li>
+        <List.Item key={genre.id}>
+          <HStack paddingY={1.5}>
+            <Image
+              src={getCroppedImageUrl(genre.image_background)}
+              boxSize={9}
+              borderRadius={8}
+            />
+            <Text fontSize="lg">{genre.name}</Text>
+          </HStack>
+        </List.Item>
       ))}
-    </ul>
+    </List.Root>
   );
 }
 

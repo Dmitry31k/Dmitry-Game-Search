@@ -12,11 +12,16 @@ function App() {
           base: `"nav" "main"`,
           lg: `"nav nav" "aside main"`,
         }}
+        templateColumns={{ base: "1fr", lg: "200px 1fr" }}
       >
         <GridItem area="nav">
           <SearchBar></SearchBar>
         </GridItem>
-        <GridItem display={{ base: "none", lg: "block" }} area="aside">
+        <GridItem
+          display={{ base: "none", lg: "block" }}
+          area="aside"
+          paddingX={2}
+        >
           <GenreList />
         </GridItem>
         <GridItem area="main">
