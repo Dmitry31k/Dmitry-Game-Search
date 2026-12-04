@@ -32,9 +32,16 @@ function PlatformList({ platforms }: Props) {
 
   return (
     <HStack marginTop={2}>
-      {platforms.map((platform) => (
-        <Icon as={iconMap[platform.slug]} color="gray.400" key={platform.id} />
-      ))}
+      {platforms.map(
+        (platform) =>
+          iconMap[platform.slug] && (
+            <Icon
+              as={iconMap[platform.slug]}
+              color="gray.400"
+              key={platform.id}
+            />
+          ),
+      )}
     </HStack>
   );
 }
