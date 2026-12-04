@@ -1,5 +1,5 @@
 import ApiClient from "@/services/ApiClient";
-import { CanceledError } from "axios";
+import { CanceledError, type AxiosRequestConfig } from "axios";
 import { useEffect, useState } from "react";
 
 interface FetchRequest<T> {
@@ -7,28 +7,38 @@ interface FetchRequest<T> {
   results: T[];
 }
 
-const useData = <T>(endpoint: string) => {
+const useData = <T>(
+  endpoint: string,
+  requestConfig?: AxiosRequestConfig,
+  deps?: any[],
+) => {
   const [data, setGenres] = useState<T[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    setIsLoading(true);
-    const controller = new AbortController();
+  useEffect(
+    () => {
+      setIsLoading(true);
+      const controller = new AbortController();
 
-    ApiClient.get<FetchRequest<T>>(endpoint, { signal: controller.signal })
-      .then((res) => {
-        setGenres(res.data.results);
+      ApiClient.get<FetchRequest<T>>(endpoint, {
+        signal: controller.signal,
+        ...requestConfig,
       })
-      .catch((err) => {
-        if (!(err instanceof CanceledError)) setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setIsLoading(false);
-      });
+        .then((res) => {
+          setGenres(res.data.results);
+        })
+        .catch((err) => {
+          if (!(err instanceof CanceledError)) setError(err.message);
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setIsLoading(false);
+        });
 
-    return () => controller.abort();
-  }, []);
+      return () => controller.abort();
+    },
+    deps ? deps : [],
+  );
 
   return { data, error, isLoading };
 };

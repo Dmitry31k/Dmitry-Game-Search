@@ -1,13 +1,14 @@
-import { Image, Text } from "@chakra-ui/react";
+import { Button, Image, Text } from "@chakra-ui/react";
 import GenreItemContainer from "./GenreItemContainer";
 import { getCroppedImageUrl } from "@/services/CropImageUrl";
 import type { Genre } from "@/hooks/useGenre";
 
 interface Props {
   genre: Genre;
+  onSelectedGenre: (genre: Genre) => void;
 }
 
-function GenreItem({ genre }: Props) {
+function GenreItem({ genre, onSelectedGenre }: Props) {
   return (
     <GenreItemContainer>
       <Image
@@ -15,7 +16,13 @@ function GenreItem({ genre }: Props) {
         boxSize={9}
         borderRadius={8}
       />
-      <Text fontSize="lg">{genre.name}</Text>
+      <Button
+        fontSize="lg"
+        variant="ghost"
+        onClick={() => onSelectedGenre(genre)}
+      >
+        {genre.name}
+      </Button>
     </GenreItemContainer>
   );
 }

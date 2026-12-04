@@ -2,9 +2,14 @@ import useGame from "@/hooks/useGame";
 import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
+import type { Genre } from "@/hooks/useGenre";
 
-function GameGrid() {
-  const { data, error, isLoading } = useGame();
+interface Props {
+  selectedGenre: Genre | null;
+}
+
+function GameGrid({ selectedGenre }: Props) {
+  const { data, error, isLoading } = useGame(selectedGenre);
   const gameCardPlaceholder = [1, 2, 3, 4, 5, 6];
 
   return (

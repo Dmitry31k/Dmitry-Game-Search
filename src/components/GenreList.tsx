@@ -1,9 +1,13 @@
-import useGenre from "@/hooks/useGenre";
+import useGenre, { type Genre } from "@/hooks/useGenre";
 import { List } from "@chakra-ui/react";
 import GenreItem from "./GenreItem";
 import GenreSkeleton from "./GenreSkeleton";
 
-function GenreList() {
+interface Props {
+  onSelectedGenre: (genre: Genre) => void;
+}
+
+function GenreList({ onSelectedGenre }: Props) {
   const { data, error, isLoading } = useGenre();
   const genreListPlaceholder = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -23,7 +27,7 @@ function GenreList() {
     <List.Root>
       {data.map((genre) => (
         <List.Item key={genre.id}>
-          <GenreItem genre={genre} />
+          <GenreItem genre={genre} onSelectedGenre={onSelectedGenre} />
         </List.Item>
       ))}
     </List.Root>
