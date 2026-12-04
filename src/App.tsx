@@ -15,7 +15,7 @@ function App() {
           base: `"nav" "main"`,
           lg: `"nav nav" "aside main"`,
         }}
-        templateColumns={{ base: "1fr", lg: "200px 1fr" }}
+        templateColumns={{ base: "1fr", lg: "240px 1fr" }}
       >
         <GridItem area="nav">
           <SearchBar></SearchBar>
@@ -25,7 +25,10 @@ function App() {
           area="aside"
           paddingX={2}
         >
-          <GenreList onSelectedGenre={(genre) => setSelectedGenre(genre)} />
+          <GenreList
+            onSelectedGenre={(genre) => setSelectedGenre(genre)}
+            selectedGenre={selectedGenre}
+          />
         </GridItem>
         <GridItem area="main">
           <GameGrid selectedGenre={selectedGenre} />

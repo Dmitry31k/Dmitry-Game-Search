@@ -1,4 +1,4 @@
-import { Button, Image, Text } from "@chakra-ui/react";
+import { Button, Image } from "@chakra-ui/react";
 import GenreItemContainer from "./GenreItemContainer";
 import { getCroppedImageUrl } from "@/services/CropImageUrl";
 import type { Genre } from "@/hooks/useGenre";
@@ -6,9 +6,10 @@ import type { Genre } from "@/hooks/useGenre";
 interface Props {
   genre: Genre;
   onSelectedGenre: (genre: Genre) => void;
+  isHighlighted?: boolean;
 }
 
-function GenreItem({ genre, onSelectedGenre }: Props) {
+function GenreItem({ genre, onSelectedGenre, isHighlighted = false }: Props) {
   return (
     <GenreItemContainer>
       <Image
@@ -18,7 +19,7 @@ function GenreItem({ genre, onSelectedGenre }: Props) {
       />
       <Button
         fontSize="lg"
-        variant="ghost"
+        variant={isHighlighted ? "solid" : "ghost"}
         onClick={() => onSelectedGenre(genre)}
       >
         {genre.name}

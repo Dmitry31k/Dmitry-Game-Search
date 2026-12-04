@@ -5,9 +5,10 @@ import GenreSkeleton from "./GenreSkeleton";
 
 interface Props {
   onSelectedGenre: (genre: Genre) => void;
+  selectedGenre: Genre | null;
 }
 
-function GenreList({ onSelectedGenre }: Props) {
+function GenreList({ onSelectedGenre, selectedGenre }: Props) {
   const { data, error, isLoading } = useGenre();
   const genreListPlaceholder = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -27,7 +28,11 @@ function GenreList({ onSelectedGenre }: Props) {
     <List.Root>
       {data.map((genre) => (
         <List.Item key={genre.id}>
-          <GenreItem genre={genre} onSelectedGenre={onSelectedGenre} />
+          <GenreItem
+            genre={genre}
+            onSelectedGenre={onSelectedGenre}
+            isHighlighted={genre === selectedGenre ? true : false}
+          />
         </List.Item>
       ))}
     </List.Root>
