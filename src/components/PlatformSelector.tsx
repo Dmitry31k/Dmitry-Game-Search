@@ -1,6 +1,6 @@
 import type { Platform } from "@/hooks/useGame";
 import usePlatform from "@/hooks/usePlatform";
-import { Box, Button, Menu, Portal } from "@chakra-ui/react";
+import { Button, Menu, Portal } from "@chakra-ui/react";
 
 interface Props {
   onSelectedPlatform: (platform: Platform) => void;

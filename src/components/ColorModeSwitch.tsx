@@ -20,7 +20,7 @@ function ColorModeSwitch() {
             <Icon as={FaSun} color="yellow.400" />
           </Switch.Indicator>
         </Switch.Control>
-        <Switch.Label>Dark mode</Switch.Label>
+        <Switch.Label whiteSpace="nowrap">Dark mode</Switch.Label>
       </Switch.Root>
     </HStack>
   );
