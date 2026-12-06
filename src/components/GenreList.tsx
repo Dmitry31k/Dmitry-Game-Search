@@ -1,5 +1,5 @@
 import useGenre, { type Genre } from "@/hooks/useGenre";
-import { List } from "@chakra-ui/react";
+import { Heading, List } from "@chakra-ui/react";
 import GenreItem from "./GenreItem";
 import GenreSkeleton from "./GenreSkeleton";
 
@@ -13,29 +13,32 @@ function GenreList({ onSelectedGenre, selectedGenre }: Props) {
   const genreListPlaceholder = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
   if (error) return null;
-  if (isLoading)
-    return (
-      <List.Root>
-        {genreListPlaceholder.map((id) => (
-          <List.Item key={id}>
-            <GenreSkeleton />
-          </List.Item>
-        ))}
-      </List.Root>
-    );
 
   return (
-    <List.Root>
-      {data.map((genre) => (
-        <List.Item key={genre.id}>
-          <GenreItem
-            genre={genre}
-            onSelectedGenre={onSelectedGenre}
-            isHighlighted={genre === selectedGenre ? true : false}
-          />
-        </List.Item>
-      ))}
-    </List.Root>
+    <>
+      <Heading>Genres</Heading>
+      {isLoading ? (
+        <List.Root>
+          {genreListPlaceholder.map((id) => (
+            <List.Item key={id}>
+              <GenreSkeleton />
+            </List.Item>
+          ))}
+        </List.Root>
+      ) : (
+        <List.Root>
+          {data.map((genre) => (
+            <List.Item key={genre.id}>
+              <GenreItem
+                genre={genre}
+                onSelectedGenre={onSelectedGenre}
+                isHighlighted={genre === selectedGenre ? true : false}
+              />
+            </List.Item>
+          ))}
+        </List.Root>
+      )}
+    </>
   );
 }
 

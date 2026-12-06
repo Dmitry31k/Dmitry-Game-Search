@@ -16,6 +16,7 @@ function GenreItem({ genre, onSelectedGenre, isHighlighted = false }: Props) {
         src={getCroppedImageUrl(genre.image_background)}
         boxSize={9}
         borderRadius={8}
+        objectFit="cover"
       />
       <Button
         fontSize="lg"
