@@ -13,30 +13,28 @@ function PlatformSelector({ onSelectedPlatform, selectedPlatform }: Props) {
   if (error) return null;
 
   return (
-    <Box marginX={1}>
-      <Menu.Root>
-        <Menu.Trigger asChild>
-          <Button variant="outline" size="sm">
-            {selectedPlatform ? selectedPlatform.name : "Select platform"}
-          </Button>
-        </Menu.Trigger>
-        <Portal>
-          <Menu.Positioner>
-            <Menu.Content>
-              {data.map((platform) => (
-                <Menu.Item
-                  value={platform.slug}
-                  key={platform.id}
-                  onClick={() => onSelectedPlatform(platform)}
-                >
-                  {platform.name}
-                </Menu.Item>
-              ))}
-            </Menu.Content>
-          </Menu.Positioner>
-        </Portal>
-      </Menu.Root>
-    </Box>
+    <Menu.Root>
+      <Menu.Trigger asChild>
+        <Button variant="outline" size="sm">
+          {selectedPlatform ? selectedPlatform.name : "Select platform"}
+        </Button>
+      </Menu.Trigger>
+      <Portal>
+        <Menu.Positioner>
+          <Menu.Content>
+            {data.map((platform) => (
+              <Menu.Item
+                value={platform.slug}
+                key={platform.id}
+                onClick={() => onSelectedPlatform(platform)}
+              >
+                {platform.name}
+              </Menu.Item>
+            ))}
+          </Menu.Content>
+        </Menu.Positioner>
+      </Portal>
+    </Menu.Root>
   );
 }
 
