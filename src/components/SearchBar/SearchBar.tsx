@@ -1,5 +1,5 @@
 import { HStack, Image } from "@chakra-ui/react";
-import logo from "../assets/gamepad-joystick.svg";
+import logo from "@/assets/gamepad-joystick.svg";
 import ColorModeSwitch from "./ColorModeSwitch";
 import SearchField from "./SearchField";
 

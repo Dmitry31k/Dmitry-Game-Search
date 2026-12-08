@@ -1,7 +1,7 @@
 import useGame from "@/hooks/useGame";
 import { SimpleGrid, Text } from "@chakra-ui/react";
-import GameCard from "./GameCard";
-import GameCardSkeleton from "./GameCardSkeleton";
+import GameCard from "./GameCard/GameCard";
+import GameCardSkeleton from "./GameCard/GameCardSkeleton";
 import type { GameQuery } from "@/App";
 
 interface Props {

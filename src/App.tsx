@@ -1,14 +1,14 @@
 import { Grid, GridItem, HStack } from "@chakra-ui/react";
-import SearchBar from "./components/SearchBar";
-import GameGrid from "./components/GameGrid";
-import GenreList from "./components/GenreList";
+import SearchBar from "./components/SearchBar/SearchBar";
+import GameGrid from "./components/GameGrid/GameGrid";
+import GenreList from "./components/GenreFilter/GenreList";
 import type { Genre } from "./hooks/useGenre";
 import { useState } from "react";
-import PlatformSelector from "./components/PlatformSelector";
+import PlatformSelector from "./components/GameGrid/PlatformSelector";
 import type { Platform } from "./hooks/useGame";
-import SortSelector from "./components/SortSelector";
+import SortSelector from "./components/GameGrid/SortSelector";
 import "./App.css";
-import GameHeading from "./components/GameHeading";
+import GameHeading from "./components/GameGrid/GameHeading";
 
 export interface GameQuery {
   genre: Genre | null;

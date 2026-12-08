@@ -1,5 +1,5 @@
 import type { Game } from "@/hooks/useGame";
-import { Card, HStack, Image, VStack } from "@chakra-ui/react";
+import { Card, HStack, Image } from "@chakra-ui/react";
 import PlatformList from "./PlatformList";
 import GameScore from "./GameScore";
 import { getCroppedImageUrl } from "@/services/CropImageUrl";

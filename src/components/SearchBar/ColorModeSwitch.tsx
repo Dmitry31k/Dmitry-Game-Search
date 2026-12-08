@@ -1,5 +1,5 @@
 import { HStack, Icon, Switch } from "@chakra-ui/react";
-import { useColorMode } from "./ui/color-mode";
+import { useColorMode } from "../ui/color-mode";
 import { FaMoon, FaSun } from "react-icons/fa";
 
 function ColorModeSwitch() {

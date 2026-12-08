@@ -1,8 +1,8 @@
 import { HStack, Image, Text, type ImageProps } from "@chakra-ui/react";
 
-import like from "../assets/like.png";
-import neutralFace from "../assets/neutral_face.png";
-import starStrack from "../assets/star-struck.png";
+import like from "@/assets/like.png";
+import neutralFace from "@/assets/neutral_face.png";
+import starStrack from "@/assets/star-struck.png";
 
 interface Props {
   rating: number;
